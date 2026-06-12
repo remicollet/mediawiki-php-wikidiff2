@@ -16,7 +16,6 @@ if test "$PHP_WIKIDIFF2" != "no"; then
 
   PHP_SUBST(WIKIDIFF2_SHARED_LIBADD)
   AC_DEFINE(HAVE_WIKIDIFF2, 1, [ ])
-  export CXXFLAGS="-Wno-write-strings -std=c++17 $CXXFLAGS"
   PHP_NEW_EXTENSION(wikidiff2, \
 	src/php_wikidiff2.cpp \
 	src/lib/Wikidiff2.cpp \
@@ -28,7 +27,7 @@ if test "$PHP_WIKIDIFF2" != "no"; then
 	src/lib/LineDiffProcessor.cpp \
 	src/lib/WordDiffCache.cpp \
 	src/lib/WordDiffSegmenter.cpp \
-	src/lib/WordDiffStats.cpp, $ext_shared,,, [cxx])
+	src/lib/WordDiffStats.cpp, $ext_shared,, [-Wno-write-strings -std=c++17], [cxx])
 
   PHP_ADD_BUILD_DIR($ext_builddir/src)
   PHP_ADD_BUILD_DIR($ext_builddir/src/lib)
